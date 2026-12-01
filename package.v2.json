@@ -3,11 +3,12 @@
     "name": "动态封面工坊",
     "description": "让媒体库封面动起来：13 款 GIF 动态风格，支持 Emby/Jellyfin（官方 Vuetify 设置页）",
     "labels": "动态封面,GIF,媒体库,Emby,Jellyfin",
-    "version": "0.22.5",
+    "version": "0.22.6",
     "icon": "https://raw.githubusercontent.com/wio-ki/MoviePilot-Plugins/main/icons/animated-cover.png",
     "author": "Kioo",
     "level": 1,
     "history": {
+      "v0.22.6": "修复第 9/10 款示例图：静态示例用当前代码重新渲染（层叠为左标题+卡片堆叠样式）；动态示例地址加版本参数，避免浏览器缓存旧图。",
       "v0.22.5": "修复定时任务的周几解释：按标准 cron 语义（0/7=周日、1=周一）转换，之前会被 APScheduler 当成周二，导致「每周一」实际每周二执行。",
       "v0.22.4": "修复风格示例图：补上「万花筒」静态示例，重制「画幅」「翻页」示例为当前样式；13 款风格的动态示例 GIF 全部改由本仓库提供，第 11-13 款不再缺失动图。",
       "v0.22.2": "选图改为尽量抓满轮播数量：合格图优先、评分较低者垫后，不再因「宁缺毋滥」只抓 2 张；素材不足仍由自动补偿兜底。",
