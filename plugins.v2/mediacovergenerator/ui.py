@@ -14,7 +14,7 @@ from app.plugins.mediacovergenerator.ui_previews import PREVIEWS, TYPOGRAPHY_PRE
 # Vuetify 组件自带主题类，会重置 CSS 变量，所以点缀色要用具体色值传给 color 属性
 ACCENT = "#B0843F"
 # 动态预览放在仓库里，不进页面数据：页面每次操作都会整个重新下载。加载失败时露出下面的静态图
-PREVIEW_GIF = "https://raw.githubusercontent.com/7tnv8n8nb7-beep/moviepilot-mediacovergenerator/main/images/style_{index}.gif"
+PREVIEW_GIF = "https://raw.githubusercontent.com/7tnv8n8nb7-beep/moviepilot-mediacovergenerator/main/images/style_{index}.gif?v=0226"
 
 PAGE_TABS = [
     ("style", "风格", "mdi-palette-swatch-outline"),
