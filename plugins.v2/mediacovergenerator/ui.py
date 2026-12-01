@@ -801,6 +801,8 @@ def _basic_tab(ctx: Dict[str, Any]) -> List[dict]:
                 _col(_text("delay", "入库后等待（秒）", "等待媒体服务器扫描完成，多次入库会合并处理", number=True,
                            icon_name="mdi-timer-sand", min=0), 4),
                 _col(node("VCronField", model="cron", label="定时更新", placeholder="5 位 cron 表达式，留空不启用",
+                          hint="标准 cron 语义：0/7=周日、1=周一。例「0 3 * * 1」= 每周一 3 点",
+                          persistentHint=True,
                           density="comfortable", variant="outlined", color=ACCENT), 4),
                 _col(_switch("rotate_style", "定时轮换风格",
                              "每次定时更新换下一款风格，所有媒体库保持统一；单独设置过风格的媒体库不变"), 12),
