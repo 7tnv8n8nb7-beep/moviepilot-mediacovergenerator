@@ -136,7 +136,7 @@ class MediaCoverGenerator(_PluginBase):
     # 插件图标（前端按地址缓存图标，换图时要换文件名）
     plugin_icon = "https://raw.githubusercontent.com/wio-ki/MoviePilot-Plugins/main/icons/animated-cover.png"
     # 插件版本
-    plugin_version = "0.22.4"
+    plugin_version = "0.22.5"
     # 插件作者
     plugin_author = "Kioo"
     # 作者主页
@@ -1234,6 +1234,20 @@ class MediaCoverGenerator(_PluginBase):
         from fastapi.responses import FileResponse
         return FileResponse(path=str(target_file), media_type=mime_type)
 
+    @staticmethod
+    def __fix_cron_weekday(cron: str) -> str:
+        """
+        周几字段按标准 cron 的习惯（0/7=周日、1=周一）解释：转成 APScheduler 的星期名称，
+        因为 APScheduler 是 0=周一、1=周二，直接传数字会把「每周一」错变成「每周二」。
+        步进写法（如 */2）保持原样。
+        """
+        parts = (cron or "").split()
+        if len(parts) != 5 or parts[4] in ("*", "?"):
+            return cron
+        names = {"0": "sun", "1": "mon", "2": "tue", "3": "wed", "4": "thu", "5": "fri", "6": "sat", "7": "sun"}
+        parts[4] = re.sub(r"(?<!/)([0-7])", lambda m: names.get(m.group(1), m.group(1)), parts[4])
+        return " ".join(parts)
+
     def get_service(self) -> List[Dict[str, Any]]:
         """
         注册插件公共服务
@@ -1241,7 +1255,7 @@ class MediaCoverGenerator(_PluginBase):
         services = []
         if self._enabled and self._cron:
             try:
-                trigger = CronTrigger.from_crontab(self._cron)
+                trigger = CronTrigger.from_crontab(self.__fix_cron_weekday(self._cron))
             except (TypeError, ValueError) as error:
                 logger.error(f"定时更新封面 Cron 配置无效: {error}")
             else:
